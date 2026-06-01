@@ -4,10 +4,12 @@
 
     <h2>Categories</h2>
 
-    <a href="{{ route('categories.create') }}"
-       class="btn btn-red mb-3">
-        Add Category
-    </a>
+    @auth
+        <a href="{{ route('categories.create') }}"
+           class="btn btn-red mb-3">
+            Add Category
+        </a>
+    @endauth
 
     <table class="table table-bordered">
 
@@ -27,28 +29,38 @@
 
                 <td>
 
-                    <a href="{{ route('categories.edit',$category) }}"
-                       class="btn btn-warning">
-                        Edit
-                    </a>
+                    @auth
 
-                    <form
-                        action="{{ route('categories.destroy',$category) }}"
-                        method="POST"
-                        class="d-inline"
-                    >
+                        <a href="{{ route('categories.edit',$category) }}"
+                           class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
 
-                        @csrf
-                        @method('DELETE')
-
-                        <button
-                            class="btn btn-danger"
-                            onclick="return confirm('Are you sure you want to delete this category?')"
+                        <form
+                            action="{{ route('categories.destroy',$category) }}"
+                            method="POST"
+                            class="d-inline"
                         >
-                            Delete
-                        </button>
 
-                    </form>
+                            @csrf
+                            @method('DELETE')
+
+                            <button
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Deleting this category will also delete all games in it. Continue?')"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    @else
+
+                        <span class="text-muted">
+                    Login to manage
+                </span>
+
+                    @endauth
 
                 </td>
 

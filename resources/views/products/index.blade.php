@@ -4,14 +4,16 @@
 
     <h2>Games Catalog</h2>
 
-    <div class="mb-3">
+    @auth
+        <div class="mb-3">
 
-        <a href="{{ route('products.create') }}"
-           class="btn btn-red">
-            Add Game
-        </a>
+            <a href="{{ route('products.create') }}"
+               class="btn btn-red">
+                Add Game
+            </a>
 
-    </div>
+        </div>
+    @endauth
 
     <form method="GET" class="row mb-4">
 
@@ -58,15 +60,10 @@
         <tr>
 
             <th>Title</th>
-
             <th>Description</th>
-
             <th>Price</th>
-
             <th>Date Added</th>
-
             <th>Category</th>
-
             <th>Actions</th>
 
         </tr>
@@ -75,7 +72,7 @@
 
         <tbody>
 
-        @foreach($products as $product)
+        @forelse($products as $product)
 
             <tr>
 
@@ -83,7 +80,7 @@
 
                 <td>{{ $product->description }}</td>
 
-                <td>${{ $product->price }}</td>
+                <td>${{ number_format($product->price, 2) }}</td>
 
                 <td>{{ $product->date_added }}</td>
 
@@ -91,36 +88,56 @@
 
                 <td>
 
-                    <a
-                        href="{{ route('products.edit',$product) }}"
-                        class="btn btn-warning btn-sm"
-                    >
-                        Edit
-                    </a>
+                    @auth
 
-                    <form
-                        action="{{ route('products.destroy',$product) }}"
-                        method="POST"
-                        class="d-inline"
-                    >
-
-                        @csrf
-                        @method('DELETE')
-
-                        <button
-                            class="btn btn-danger btn-sm"
-                            onclick="return confirm('Are you sure you want to delete this game?')"
+                        <a
+                            href="{{ route('products.edit',$product) }}"
+                            class="btn btn-warning btn-sm"
                         >
-                            Delete
-                        </button>
+                            Edit
+                        </a>
 
-                    </form>
+                        <form
+                            action="{{ route('products.destroy',$product) }}"
+                            method="POST"
+                            class="d-inline"
+                        >
+
+                            @csrf
+                            @method('DELETE')
+
+                            <button
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Are you sure you want to delete this game?')"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    @else
+
+                        <span class="text-muted">
+                        Login to manage
+                    </span>
+
+                    @endauth
 
                 </td>
 
             </tr>
 
-        @endforeach
+        @empty
+
+            <tr>
+
+                <td colspan="6" class="text-center">
+                    No games found.
+                </td>
+
+            </tr>
+
+        @endforelse
 
         </tbody>
 
